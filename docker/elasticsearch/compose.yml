@@ -1,0 +1,16 @@
+---
+
+name: phinde
+
+services:
+  elasticsearch:
+    image: containers.cweiske.de/cweiske/elasticsearch:v2.4.6
+    ports:
+      - "127.0.0.1:9200:9200"
+      - "127.0.0.1:9300:9300"
+    volumes:
+      - elasticsearch-data:/var/lib/elasticsearch/
+      - ./elasticsearch.yml:/etc/elasticsearch/elasticsearch.yml
+
+volumes:
+  elasticsearch-data:

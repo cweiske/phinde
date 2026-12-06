@@ -1,0 +1,4 @@
+network.host: _site_
+index:
+  #get green health status without other nodes
+  number_of_replicas: 0
