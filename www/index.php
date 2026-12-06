@@ -11,7 +11,9 @@ $query = trim($_GET['q']);
 $page = 0;
 if (isset($_GET['page'])) {
     if (!is_numeric($_GET['page'])) {
-        throw new Exception_Input('List page is not numeric');
+        header('HTTP/1.0 400 Bad Request');
+        echo "List page number is not numeric\n";
+        exit(1);
     }
     //PEAR Pager begins at 1
     $page = (int)$_GET['page'] - 1;
