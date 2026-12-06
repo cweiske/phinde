@@ -177,6 +177,7 @@ render(
         'urlNoSite' => $urlNoSite,
         'site' => $site,
         'siteParam' => $siteParam,
+        'error' => $res->error ?? null,
         'hitcount' => $res->hits->total,
         'hits' => $res->hits->hits,
         'aggregations' => $res->aggregations,

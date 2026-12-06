@@ -1,4 +1,8 @@
-{% if hitcount == 0 %}
+{% if error %}
+  <div class="alert alert-error" style="text-align: center; margin-top: 5ex; margin-bottom: 5ex">
+    {{error}}
+  </div>
+{% elseif hitcount == 0 %}
  <div style="text-align: center; margin-top: 5ex; margin-bottom: 5ex">
   No results
   for "<strong><tt>{{cleanQuery}}</tt></strong>"

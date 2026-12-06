@@ -239,8 +239,21 @@ class Elasticsearch
         //ini_set('xdebug.var_display_max_depth', 10);
         //echo json_encode($doc);die();
         $r->setBody(json_encode($doc));
-        $res = $r->send();
-        return json_decode($res->getBody());
+        try {
+            $res = $r->send();
+            return json_decode($res->getBody());
+
+        } catch (Elasticsearch_InvalidQueryException $e) {
+            //fake response with error
+            return (object) [
+                'error' => $e->getMessage(),
+                'aggregations' => (object) [],
+                'hits' => (object) [
+                    'total' => 0,
+                    'hits' => [],
+                ],
+            ];
+        }
     }
 }
 ?>

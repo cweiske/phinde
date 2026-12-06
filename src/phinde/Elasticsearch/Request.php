@@ -16,6 +16,7 @@ class Elasticsearch_Request extends \HTTP_Request2
         if ($this->allow404 && $res->getStatus() == 404) {
             return $res;
         }
+
         $js = json_decode($res->getBody());
         if (isset($js->error)) {
             $error = json_encode($js->error);
@@ -23,12 +24,25 @@ class Elasticsearch_Request extends \HTTP_Request2
             $error = $res->getBody();
         }
 
-        throw new \Exception(
+        $exception = new \Exception(
             'Error in elasticsearch communication at '
             . $this->getMethod() . ' ' . (string) $this->getUrl()
             . ' (status code ' . $res->getStatus() . '): '
             . $error
         );
+
+        if (isset($js->error)
+            && isset($js->error->root_cause[0]->type)
+            && $js->error->root_cause[0]->type == 'query_parsing_exception'
+        ) {
+            throw new Elasticsearch_InvalidQueryException(
+                $js->error->root_cause[0]->reason,
+                400,
+                $exception
+            );
+        }
+
+        throw $exception;
     }
 }
 
